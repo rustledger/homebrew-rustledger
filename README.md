@@ -1,46 +1,51 @@
-# Homebrew Tap for rustledger
+# rustledger Homebrew tap (deprecated)
 
-This tap provides **prerelease** versions of [rustledger](https://github.com/rustledger/rustledger), a fast, pure Rust implementation of Beancount.
+> [!WARNING]
+> **This tap is no longer maintained and will be archived.** Its formula stopped
+> at rustledger 0.8.8. rustledger is in
+> [homebrew-core](https://formulae.brew.sh/formula/rustledger), which is
+> updated automatically on every release.
 
-> **Note:** When rustledger reaches stable (1.0.0), it will be submitted to homebrew-core. This tap will continue to serve prerelease/RC versions.
-
-## Installation
+## Install
 
 ```bash
-brew tap rustledger/rustledger
 brew install rustledger
 ```
 
-Or directly:
+That installs from homebrew-core: a bottle on Apple Silicon macOS and on Linux
+(x86_64 and arm64), a source build on Intel macOS. No tap is
+needed.
 
-```bash
-brew install rustledger/rustledger/rustledger
-```
+## If you installed from this tap
 
-## Upgrading
+The tap now holds only a [`tap_migrations.json`](tap_migrations.json) that
+points `rustledger` at homebrew-core. Homebrew acts on it during
+`brew update`: an existing install from this tap is moved to homebrew-core,
+and the next upgrade brings it to the current release:
 
 ```bash
 brew update
 brew upgrade rustledger
+rledger --version   # should print the current release, not 0.8.8
 ```
 
-## Commands
+Then remove the tap:
 
-After installation, you'll have access to:
+```bash
+brew untap rustledger/rustledger
+```
 
-| Command | Description |
-|---------|-------------|
-| `rledger check` | Validate ledger files |
-| `rledger format` | Auto-format beancount files |
-| `rledger query` | Run BQL queries |
-| `rledger report` | Generate reports |
-| `rledger doctor` | Debugging tools |
-| `rledger extract` | Import from CSV/OFX |
-| `rledger price` | Fetch commodity prices |
-| `rledger-lsp` | Language Server Protocol server |
+If `rledger --version` still prints 0.8.8, reinstall from homebrew-core by
+hand:
+
+```bash
+brew uninstall rustledger
+brew untap rustledger/rustledger
+brew install rustledger
+```
 
 ## Links
 
-- [Documentation](https://rustledger.github.io)
-- [GitHub](https://github.com/rustledger/rustledger)
-- [Releases](https://github.com/rustledger/rustledger/releases)
+- [rustledger](https://github.com/rustledger/rustledger)
+- [Installation guide](https://rustledger.github.io/getting-started/installation.html)
+- [homebrew-core formula](https://github.com/Homebrew/homebrew-core/blob/main/Formula/r/rustledger.rb)
